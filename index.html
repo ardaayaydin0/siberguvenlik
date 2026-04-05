@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Siber Güvenlik Vize Sınavı</title>
+<style>
+body { font-family: Arial; background:#0f172a; color:white; }
+.container { max-width:900px; margin:auto; }
+.question { margin:20px 0; padding:15px; background:#1e293b; border-radius:10px; }
+button {
+    display:block;
+    margin:5px 0;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.correct { background:green !important; }
+.wrong { background:red !important; }
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Siber Güvenlik Vize Sınavı</h1>
+
+<script>
+function checkAnswer(btn, correctIndex){
+    let parent = btn.parentElement;
+    let buttons = parent.querySelectorAll("button");
+
+    buttons.forEach(b => b.disabled = true);
+
+    let clickedIndex = parseInt(btn.getAttribute("data-index"));
+
+    if(clickedIndex === correctIndex){
+        btn.classList.add("correct");
+    } else {
+        btn.classList.add("wrong");
+
+        buttons.forEach(b => {
+            if(parseInt(b.getAttribute("data-index")) === correctIndex){
+                b.classList.add("correct");
+            }
+        });
+    }
+}
+</script>
+
+<div id="quiz"></div>
+
+<script>
+const questions = [
+{
+q:"Bilgi kavramı bilişim sistemlerinde önemli bir yer tutar. Aşağıdakilerden hangisi bilginin doğru tanımını ifade eder?",
+a:["Ham ve işlenmemiş veri","Verilerin anlam kazanmış hali","Şifrelenmiş veri","Silinmiş veri"],
+c:1
+},
+{
+q:"Bilgi güvenliği kapsamında bir sistemin hem korunması hem de doğru çalışması gerekir. Aşağıdakilerden hangisi bilgi güvenliğinin temel amacı değildir?",
+a:["Yetkisiz erişimi engellemek","Verinin bütünlüğünü korumak","Veriyi tamamen ortadan kaldırmak","Veriye ihtiyaç anında erişebilmek"],
+c:2
+},
+{
+q:"Siber güvenlik bir süreçtir ve belirli bileşenlerden oluşur. Aşağıdakilerden hangisi bu bileşenlerden biri değildir?",
+a:["Araçlar","Teknoloji","Politika","Eğlence"],
+c:3
+},
+{
+q:"CIA üçlüsü bilgi güvenliğinin temelini oluşturur. Aşağıdakilerden hangisi bu üçlü içerisinde yer almaz?",
+a:["Gizlilik (Confidentiality)","Bütünlük (Integrity)","Erişilebilirlik (Availability)","Hız (Speed)"],
+c:3
+},
+{
+q:"Bir sistemde sadece yetkili kişilerin verilere erişebilmesi hangi güvenlik ilkesini ifade eder?",
+a:["Integrity","Availability","Confidentiality","Authentication"],
+c:2
+},
+{
+q:"Bir verinin değiştirilmeden orijinal haliyle korunması hangi kavram ile ifade edilir?",
+a:["Bütünlük","Erişilebilirlik","Gizlilik","Yedekleme"],
+c:0
+},
+{
+q:"Bir kullanıcının sisteme ihtiyaç duyduğu anda erişebilmesi hangi kavramı ifade eder?",
+a:["Gizlilik","Bütünlük","Erişilebilirlik","Şifreleme"],
+c:2
+},
+{
+q:"Bir sistemdeki güvenlik açıklarının tespit edilmesi ve bu açıkların kullanılması hangi kavram ile ifade edilir?",
+a:["Hack","Firewall","Antivirüs","Yedekleme"],
+c:0
+},
+{
+q:"Teknik bilgiye sahip olarak sistemlere sızabilen kişilere ne ad verilir?",
+a:["Kullanıcı","Hacker","Admin","Programcı"],
+c:1
+},
+{
+q:"Kötü niyetli olarak sistemlere zarar veren ve veri çalan hacker türü hangisidir?",
+a:["Beyaz şapkalı","Gri şapkalı","Siyah şapkalı","Script kiddie"],
+c:2
+},
+{
+q:"Sistemlerdeki açıkları bulup raporlayan ve güvenliği artırmaya çalışan hacker türü hangisidir?",
+a:["Siyah şapkalı","Beyaz şapkalı","Lamer","Cracker"],
+c:1
+},
+{
+q:"Hem iyi hem kötü niyetli olabilen, duruma göre hareket eden hacker türü hangisidir?",
+a:["Gri şapkalı","Siyah şapkalı","Beyaz şapkalı","Phreaker"],
+c:0
+},
+{
+q:"Yazılımların lisanslarını kırmak ve korumalarını aşmak amacıyla çalışan kişiler aşağıdakilerden hangisidir?",
+a:["Cracker","Hacker","Admin","User"],
+c:0
+},
+{
+q:"Sosyal veya politik mesaj vermek amacıyla yapılan siber saldırılar hangi kavram ile ifade edilir?",
+a:["Phreaking","Hacktivism","Pentest","Exploit"],
+c:1
+},
+{
+q:"Teknik bilgisi az olup hazır araçlarla saldırı yapan kişiler hangi isimle adlandırılır?",
+a:["Uzman hacker","Script Kiddie","Admin","Mühendis"],
+c:1
+},
+{
+q:"Telefon sistemleri ve iletişim hatları üzerinde uzmanlaşmış saldırganlara ne ad verilir?",
+a:["Cracker","Phreaker","Lamer","User"],
+c:1
+},
+{
+q:"Bir bilgi sistemine zarar verme veya ele geçirme amacı taşıyan girişimler hangi kavram ile ifade edilir?",
+a:["Savunma","Saldırı","Koruma","Yedekleme"],
+c:1
+},
+{
+q:"Saldırılara karşı sistemi korumak amacıyla yapılan çalışmalar hangi kavramdır?",
+a:["Saldırı","Savunma","Hack","Exploit"],
+c:1
+},
+{
+q:"Bir varlığa zarar verme potansiyeli olan durumlara ne ad verilir?",
+a:["Zafiyet","Tehdit","Şifre","Payload"],
+c:1
+},
+{
+q:"Bir sistemde bulunan güvenlik açıkları hangi kavram ile ifade edilir?",
+a:["Tehdit","Zafiyet","Koruma","Firewall"],
+c:1
+},
+{
+q:"Veriyi okunamaz hale getirerek gizleyen yapıya ne ad verilir?",
+a:["Parola","Şifre","Ağ","Sunucu"],
+c:1
+},
+{
+q:"Bir sisteme giriş yapmak için kullanılan gizli anahtar kelimeye ne denir?",
+a:["Şifre","Parola","Exploit","Payload"],
+c:1
+},
+{
+q:"Şifreleme ve şifre çözme işlemlerini inceleyen bilim dalı hangisidir?",
+a:["Kriptoloji","Biyoloji","Fizik","Matematik"],
+c:0
+},
+{
+q:"Bilgisayarların birbirine bağlanarak veri alışverişi yapmasını sağlayan yapı nedir?",
+a:["Server","Network","CPU","RAM"],
+c:1
+},
+{
+q:"Diğer bilgisayarlara hizmet sağlayan sistemlere ne ad verilir?",
+a:["Client","Server","User","Router"],
+c:1
+},
+{
+q:"Açık kaynak kodlu işletim sistemi çekirdeği hangisidir?",
+a:["Windows","Linux","MacOS","Android"],
+c:1
+},
+{
+q:"Sızma testleri için özel olarak geliştirilmiş Linux dağıtımı hangisidir?",
+a:["Ubuntu","Windows","Kali Linux","MacOS"],
+c:2
+},
+{
+q:"Bir sistemdeki güvenlik açıklarını tespit etmek amacıyla yapılan yasal testlere ne denir?",
+a:["Hack","Pentest","Exploit","Virüs"],
+c:1
+},
+{
+q:"Sızma testlerinde yaygın olarak kullanılan güvenlik aracı hangisidir?",
+a:["Photoshop","Metasploit","Word","Excel"],
+c:1
+},
+{
+q:"Bir zafiyeti kullanmak amacıyla yazılan kod parçasına ne denir?",
+a:["Payload","Exploit","Firewall","Antivirüs"],
+c:1
+},
+{
+q:"Sisteme sızıldıktan sonra yapılacak işlemleri belirleyen koda ne ad verilir?",
+a:["Exploit","Payload","Virüs","Ağ"],
+c:1
+},
+{
+q:"Web uygulama güvenliği standartlarını belirleyen topluluk hangisidir?",
+a:["Microsoft","OWASP","Google","Linux"],
+c:1
+},
+{
+q:"Sisteme zararlı komut enjekte edilmesi hangi saldırı türüdür?",
+a:["XSS","Injection","Firewall","VPN"],
+c:1
+},
+{
+q:"Kullanıcının tarayıcısında zararlı kod çalıştırma saldırısı hangisidir?",
+a:["Injection","XSS","DDoS","Phishing"],
+c:1
+},
+{
+q:"Kimlik doğrulama mekanizmalarındaki hatalar hangi kavramla ifade edilir?",
+a:["Broken Authentication","Firewall","Exploit","Payload"],
+c:0
+},
+{
+q:"Donanım ile kullanıcı arasında köprü görevi gören yazılım nedir?",
+a:["Uygulama","İşletim sistemi","Virüs","Ağ"],
+c:1
+},
+{
+q:"UNIX işletim sistemi hangi yıl geliştirilmiştir?",
+a:["1985","1990","1969","2005"],
+c:2
+},
+{
+q:"Bir bilişim sistemine izinsiz giriş yapılması Türk Ceza Kanunu'nda hangi madde ile düzenlenmiştir?",
+a:["TCK 244","TCK 243","TCK 200","TCK 150"],
+c:1
+},
+{
+q:"Bir sistemi bozmak veya verileri yok etmek hangi TCK maddesi kapsamındadır?",
+a:["TCK 243","TCK 244","TCK 300","TCK 101"],
+c:1
+}
+];
+
+const quizDiv = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+    let qDiv = document.createElement("div");
+    qDiv.className = "question";
+
+    let title = document.createElement("h3");
+    title.innerText = (index+1) + ") " + item.q;
+    qDiv.appendChild(title);
+
+    item.a.forEach((choice, i) => {
+        let btn = document.createElement("button");
+        btn.innerText = choice;
+        btn.setAttribute("data-index", i);
+        btn.onclick = () => checkAnswer(btn, item.c);
+        qDiv.appendChild(btn);
+    });
+
+    quizDiv.appendChild(qDiv);
+});
+</script>
+
+</div>
+</body>
+</html>
